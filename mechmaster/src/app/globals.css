@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* ============================================
+   MECHMASTER GD&T - Engineering Design System
+   ============================================ */
+
+
+/* ============================================
+   Theme Tokens
+   ============================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Inter", system-ui, sans-serif;
+
+  /* Engineering Color Palette */
+  --color-engineering-50: #eff6ff;
+  --color-engineering-100: #dbeafe;
+  --color-engineering-200: #bfdbfe;
+  --color-engineering-300: #93c5fd;
+  --color-engineering-400: #60a5fa;
+  --color-engineering-500: #3b82f6;
+  --color-engineering-600: #2563eb;
+  --color-engineering-700: #1d4ed8;
+  --color-engineering-800: #1e40af;
+  --color-engineering-900: #1e3a8a;
+
+  --color-blueprint-50: #f0f9ff;
+  --color-blueprint-100: #e0f2fe;
+  --color-blueprint-200: #bae6fd;
+  --color-blueprint-300: #7dd3fc;
+  --color-blueprint-400: #38bdf8;
+  --color-blueprint-500: #0ea5e9;
+  --color-blueprint-600: #0284c7;
+  --color-blueprint-700: #0369a1;
+  --color-blueprint-800: #075985;
+  --color-blueprint-900: #0c4a6e;
+
+  --color-neon-cyan: #00d4ff;
+  --color-neon-blue: #0066ff;
+  --color-neon-purple: #7c3aed;
+
+  --color-graphite-50: #f8fafc;
+  --color-graphite-100: #f1f5f9;
+  --color-graphite-200: #e2e8f0;
+  --color-graphite-300: #cbd5e1;
+  --color-graphite-400: #94a3b8;
+  --color-graphite-500: #64748b;
+  --color-graphite-600: #475569;
+  --color-graphite-700: #334155;
+  --color-graphite-800: #1e293b;
+  --color-graphite-900: #0f172a;
+  --color-graphite-950: #020617;
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-slide-in-right: slideInRight 0.3s ease-out;
+  --animate-scale-in: scaleIn 0.3s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 2s ease-in-out infinite;
+  --animate-draw-line: drawLine 1.5s ease-in-out forwards;
+}
+
+/* ============================================
+   Light Theme
+   ============================================ */
+:root {
+  --background: #ffffff;
+  --foreground: #11181C;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --text-secondary: #64748b;
+  --engineering-grid: rgba(0, 0, 0, 0.03);
+}
+
+/* ============================================
+   Dark Theme
+   ============================================ */
+.dark {
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+  --surface: #1e293b;
+  --surface-hover: #334155;
+  --border-subtle: #334155;
+  --accent: #00d4ff;
+  --accent-hover: #38bdf8;
+  --accent-light: #0c4a6e;
+  --text-secondary: #94a3b8;
+  --engineering-grid: rgba(255, 255, 255, 0.03);
+}
+
+/* ============================================
+   Keyframes
+   ============================================ */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(-20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); }
+}
+
+@keyframes drawLine {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 20px 20px; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   Engineering Grid Background
+   ============================================ */
+.engineering-grid {
+  background-image:
+    linear-gradient(var(--engineering-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--engineering-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.engineering-grid-animated {
+  background-image:
+    linear-gradient(var(--engineering-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--engineering-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: gridMove 20s linear infinite;
+}
+
+/* ============================================
+   Glass Morphism
+   ============================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Glow Effects
+   ============================================ */
+.glow-blue {
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.3),
+    0 0 30px rgba(37, 99, 235, 0.1);
+}
+
+.dark .glow-blue {
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3),
+    0 0 30px rgba(0, 212, 255, 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+}
+
+.dark .glow-text {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ============================================
+   SVG Engineering Styles
+   ============================================ */
+.engineering-line {
+  stroke: #1e293b;
+  stroke-width: 2;
+  fill: none;
+}
+
+.dark .engineering-line {
+  stroke: #e2e8f0;
+}
+
+.tolerance-zone {
+  fill: rgba(37, 99, 235, 0.15);
+  stroke: #2563eb;
+  stroke-width: 1.5;
+  stroke-dasharray: 6, 3;
+}
+
+.dark .tolerance-zone {
+  fill: rgba(0, 212, 255, 0.15);
+  stroke: #00d4ff;
+}
+
+.dimension-line {
+  stroke: #2563eb;
+  stroke-width: 1;
+  marker-end: url(#arrowhead);
+  marker-start: url(#arrowhead-reverse);
+}
+
+.dark .dimension-line {
+  stroke: #00d4ff;
+}
+
+.centerline {
+  stroke: #94a3b8;
+  stroke-width: 0.5;
+  stroke-dasharray: 12, 3, 3, 3;
+}
+
+/* ============================================
+   Card Hover Effects
+   ============================================ */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.08);
+}
+
+/* ============================================
+   Feature Control Frame
+   ============================================ */
+.fcf-box {
+  border: 2px solid #1e293b;
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+}
+
+.dark .fcf-box {
+  border-color: #e2e8f0;
+}
+
+.fcf-cell {
+  padding: 4px 8px;
+  border-right: 2px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+}
+
+.dark .fcf-cell {
+  border-right-color: #e2e8f0;
+}
+
+.fcf-cell:last-child {
+  border-right: none;
+}
+
+/* ============================================
+   Loading & Shimmer
+   ============================================ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(37, 99, 235, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection {
+  background: rgba(37, 99, 235, 0.3);
+  color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(0, 212, 255, 0.3);
+}
+
+/* ============================================
+   Responsive Utilities
+   ============================================ */
+.content-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .content-wrapper {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .content-wrapper {
+    padding: 0 2rem;
+  }
+}

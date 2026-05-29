@@ -1,0 +1,17 @@
+{
+  "name": "MECHMASTER GD&T - Mechanical Engineering Knowledge Hub",
+  "short_name": "MechMaster",
+  "description": "Premium training and calculator platform for mechanical design, engineering drawings, and GD&T symbols.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1a1a2e",
+  "theme_color": "#00d4ff",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
